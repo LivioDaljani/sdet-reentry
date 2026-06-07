@@ -15,6 +15,18 @@ public class TestDataUtils {
         return expected.equals(actual);
     }
 
+    public static String loadConfig(String filePath){
+        try{
+            return new String(java.nio.file.Files.readAllBytes(
+                    java.nio.file.Paths.get(filePath)
+            ));
+        }catch (Exception e){
+            throw new RuntimeException(
+                    "Failed to load config from: " + filePath, e
+            );
+        }
+    }
+
     public static void main(String[] args){
         List<String> statuses = new ArrayList<>();
         statuses.add("Pass");
